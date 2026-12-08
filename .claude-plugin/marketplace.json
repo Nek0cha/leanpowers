@@ -1,0 +1,11 @@
+{
+  "name": "leanpowers",
+  "owner": { "name": "Nek0cha" },
+  "plugins": [
+    {
+      "name": "leanpowers",
+      "source": "./",
+      "description": "Superpowers を置き換える軽量な進め方と、セッションの費用を抑える習慣"
+    }
+  ]
+}

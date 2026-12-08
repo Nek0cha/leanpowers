@@ -1,0 +1,16 @@
+{
+  "name": "leanpowers",
+  "description": "Superpowers を置き換える軽量な進め方（設計・実装・デバッグ）と、出力・待機・ビルド・テストの習慣",
+  "version": "0.1.0",
+  "license": "MIT",
+  "keywords": [
+    "workflow",
+    "skills",
+    "cost"
+  ],
+  "author": {
+    "name": "Nek0cha"
+  },
+  "homepage": "https://github.com/Nek0cha/leanpowers",
+  "repository": "https://github.com/Nek0cha/leanpowers"
+}
