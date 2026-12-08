@@ -140,7 +140,10 @@ for task in "${tasks[@]}"; do
     secs=$(( $(date +%s) - start ))
 
     label=$([ "$arm" = "$x" ] && echo X || echo Y)
-    (cd "$dir" && git add -A -- . ':!build' ':!.gradle' && git diff --cached HEAD) > "$results/$task/$label.diff"
+    # エージェントがコミットしていても最初の状態と比べる。add の警告で止まらないよう && でつながない
+    root=$(git -C "$dir" rev-list --max-parents=0 HEAD)
+    git -C "$dir" add -A -- . ':!build' ':!.gradle' > /dev/null 2>&1
+    git -C "$dir" diff --cached "$root" -- . ':!build' ':!.gradle' ':!*.log' > "$results/$task/$label.diff"
     printf '{"task":"%s","arm":"%s","dir":"%s","project_key":"lpbench-%s-%s-%s","replies":%d,"acceptance":"%s","seconds":%d}\n' \
       "$task" "$arm" "$dir" "$task" "$arm" "$stamp" "$replies" "$result" "$secs" >> "$results/runs.jsonl"
     log "$task / $arm 終了: 合格テスト $result、決まった返事 $replies 回、$secs 秒"
