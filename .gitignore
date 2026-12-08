@@ -1,1 +1,4 @@
 *.log
+bench/results/*/*
+!bench/results/*/summary.md
+!bench/results/*/verdict.md
